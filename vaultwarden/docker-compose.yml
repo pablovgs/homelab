@@ -1,0 +1,14 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    ports:
+      - "6543:80"
+    volumes:
+      - ./vw-data:/data
+    environment:
+      DOMAIN: ${DOMAIN:?}
+      SIGNUPS_ALLOWED: "false"
+      INVITATIONS_ALLOWED: "false"
+      # Pas d'ADMIN_TOKEN : la page d'administration reste désactivée.

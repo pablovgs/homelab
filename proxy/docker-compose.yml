@@ -1,0 +1,12 @@
+services:
+  app:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "${LAN_IP:?}:81:81"    # administration, réseau local uniquement
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt

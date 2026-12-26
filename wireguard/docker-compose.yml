@@ -1,0 +1,16 @@
+services:
+  wgdashboard:
+    image: donaldzou/wgdashboard:latest
+    container_name: wgdashboard
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+      - SYS_MODULE
+    environment:
+      - tz=Europe/Paris
+    volumes:
+      - ./conf:/etc/wireguard
+      - ./aconf:/etc/amnezia/amneziawg
+      - ./data:/data
